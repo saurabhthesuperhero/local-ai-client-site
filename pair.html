@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pair a server - Lanlight</title><link rel="stylesheet" href="style.css"></head><body><main>
+<p><span class="mark"></span><strong>Lanlight</strong> <span class="muted">Local AI Chat</span></p>
+<nav><a href="index.html">Home</a><a href="pair.html">Pair a server</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav>
+<h1>Pair a server</h1>
+<p>Type the address of your AI server below. This page turns it into a QR code right here in your browser; nothing is sent anywhere. Then in Lanlight open <em>Servers, Add, Scan a QR code</em>.</p>
+<div class="card">
+<label>Address (on this PC, use its network address, not localhost)<input id="url" placeholder="http://192.168.1.20:11434"></label>
+<label>Server type<select id="kind"><option value="">Detect in the app</option><option value="ollama">Ollama</option><option value="lmstudio">LM Studio</option><option value="openwebui">Open WebUI</option><option value="openai">OpenAI-compatible</option></select></label>
+<label>Name (optional)<input id="name" placeholder="Gaming PC"></label>
+<button onclick="make()">Make the QR code</button>
+<div id="qr"></div><p class="muted" id="hint"></p></div>
+<h2>Find this PC's address</h2>
+<p>Windows: run <code>ipconfig</code> and use the IPv4 address. macOS: <code>ipconfig getifaddr en0</code>. Linux: <code>ip -4 addr</code>. With Tailscale, use the machine's name or its 100.x address.</p>
+<p>Ollama listens only on this PC by default: set <code>OLLAMA_HOST=0.0.0.0</code> and restart it. In LM Studio turn on <em>Serve on Local Network</em>.</p>
+<script src="qrcode.js"></script>
+<script>
+function make(){
+  var u=document.getElementById('url').value.trim(); if(!u){return;}
+  if(!/^https?:\/\//.test(u)){u='http://'+u;}
+  var p=new URLSearchParams(); p.set('u',u.replace(/\/+$/,''));
+  var k=document.getElementById('kind').value; if(k){p.set('k',k);}
+  var n=document.getElementById('name').value.trim(); if(n){p.set('n',n);}
+  var data='lanlight://pair?'+p.toString();
+  var qr=qrcode(0,'M'); qr.addData(data); qr.make();
+  document.getElementById('qr').innerHTML=qr.createImgTag(6,4);
+  document.getElementById('hint').textContent='Keys are never put in this code. Add a key in the app if your server needs one.';
+}
+</script>
+<p class="muted" style="margin-top:48px">Lanlight is made by Saikaizen Innovations. Lanlight is not affiliated with Ollama, LM Studio or Open WebUI. Contact: <a href="mailto:superprogrammersaurabh@gmail.com">superprogrammersaurabh@gmail.com</a></p></main></body></html>
